@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172554"><meta name="description" content="Offline Assamese Unicode and Geetanjali legacy font converter">
+<title>Geetanjali Unicode Converter</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="mark">গ</div><div><h1>Geetanjali Converter</h1><p>Assamese legacy font ↔ Unicode</p></div><span class="offline">Works offline</span></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">ASSAMESE TYPING UTILITY</div><h2>Convert Assamese text<br><em>without retyping</em></h2><p>Convert text between Unicode and Geetanjali legacy encoding. Use a verified mapping for the exact font version in your documents.</p></section>
+<div class="modes"><button class="mode active" data-mode="toLegacy">Unicode → Geetanjali</button><button class="mode" data-mode="toUnicode">Geetanjali → Unicode</button></div>
+<section class="workspace">
+<div class="panel"><div class="panelhead"><label id="inputLabel" for="inputText">Unicode input</label><span id="inputCount">0 characters</span></div><textarea id="inputText" spellcheck="false" placeholder="ইয়াত অসমীয়া ইউনিক’ড লিখক বা পেষ্ট কৰক..."></textarea><div class="actions"><button id="pasteBtn" class="light">Paste</button><button id="clearBtn" class="light">Clear</button><small>Text stays on this device.</small></div></div>
+<div class="middle"><button id="convertBtn" class="convert">Convert text <b>→</b></button><button id="swapBtn" class="swap">⇄ Swap direction</button></div>
+<div class="panel output"><div class="panelhead"><label id="outputLabel" for="outputText">Geetanjali output</label><span id="outputCount">0 characters</span></div><textarea id="outputText" spellcheck="false" placeholder="Converted text will appear here..."></textarea><div class="actions"><button id="copyBtn" class="light">Copy output</button><button id="downloadBtn" class="light">Download .txt</button><small>Legacy display depends on installed font.</small></div></div>
+</section>
+<section class="preview"><div><div class="eyebrow">OUTPUT PREVIEW</div><h3>Legacy font preview</h3><p>Install the matching Geetanjali font on your computer to view legacy output as intended.</p><div class="fontrow"><label for="fontName">Font family</label><input id="fontName" value="Geetanjali"><button id="applyFont" class="light">Apply</button></div></div><div id="previewText" class="previewtext">আপোনাৰ ফলাফল ইয়াত দেখা যাব</div></section>
+<details class="mapping"><summary><span><strong>Character mapping table</strong><small>Import a verified map or add pairs manually</small></span><b>＋</b></summary><div class="mappingbody">
+<div class="notice">Geetanjali font encodings can differ by font version. No unverified mapping is preloaded. Import a verified Unicode-to-legacy JSON map or add mappings below. Multi-character replacements are supported.</div>
+<div class="maptools"><button id="exportMap" class="light">Export mapping JSON</button><label class="filebutton">Import mapping JSON<input id="importMap" type="file" accept=".json,application/json" hidden></label><button id="resetMap" class="light danger">Reset map</button></div>
+<div class="addrow"><input id="unicodeKey" placeholder="Unicode character(s)"><input id="legacyValue" placeholder="Legacy key / sequence"><button id="addMapping" class="light">Add mapping</button></div>
+<div class="tablewrap"><table><thead><tr><th>Unicode</th><th>Legacy sequence</th><th></th></tr></thead><tbody id="mappingRows"><tr><td colspan="3" class="empty">No verified mappings loaded.</td></tr></tbody></table></div><div class="mapfoot"><span id="mappingCount">0 mappings</span><span>Saved in this browser only</span></div>
+</div></details>
+<section class="howto"><h3>How to use</h3><div class="steps"><article><b>01</b><strong>Choose direction</strong><p>Select Unicode → Geetanjali or Geetanjali → Unicode.</p></article><article><b>02</b><strong>Paste text</strong><p>Enter or paste your Assamese text in the input area.</p></article><article><b>03</b><strong>Convert and copy</strong><p>Review the output, then copy or download it.</p></article></div></section>
+<footer>Geetanjali Converter · Browser-based · No text is uploaded</footer>
+</main><div id="toast" role="status" aria-live="polite"></div><script src="app.js"></script>
+</body></html>
